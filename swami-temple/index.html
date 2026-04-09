@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="theme-color" content="#7B4F2E"/>
+<title>श्री स्वामी मंदिर — गुरुचरित्र पारायण</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Marathi:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<div class="top-banner">
+  <div class="banner-deco left">🕉</div>
+  <div class="banner-deco right">🪔</div>
+  <h1>श्री स्वामी मंदिर</h1>
+  <div class="subtitle">गुरुचरित्र पारायण — स्वयंसेवक नोंदणी</div>
+  <div class="dates">📅 09 एप्रिल ते 15 एप्रिल 2026</div>
+</div>
+
+<div class="tab-bar">
+  <div class="tab active" id="tab-form" onclick="showTab('form')">📝 नोंदणी</div>
+  <div class="tab" id="tab-admin" onclick="showTab('admin')">🔐 अ‍ॅडमिन</div>
+  <div class="tab" id="tab-guide" onclick="showTab('guide')">📲 मार्गदर्शन</div>
+</div>
+
+<div class="container">
+
+  <!-- REGISTRATION FORM -->
+  <div id="view-form">
+    <div class="card" style="margin-top:1rem;">
+      <div class="card-title">✍️ स्वयंसेवक नोंदणी फॉर्म</div>
+
+      <div class="field">
+        <label>पूर्ण नाव *</label>
+        <input type="text" id="f-name" placeholder="आपले पूर्ण नाव टाका"/>
+        <div class="error-msg" id="err-name"></div>
+      </div>
+
+      <div class="field">
+        <label>मोबाईल नंबर *</label>
+        <input type="tel" id="f-mobile" placeholder="10 अंकी मोबाईल नंबर" maxlength="10"/>
+        <div class="error-msg" id="err-mobile"></div>
+      </div>
+
+      <div class="field">
+        <label>कार्यक्रमाचा प्रकार *</label>
+        <select id="f-activity">
+          <option value="">-- कार्यक्रम निवडा --</option>
+          <option value="नाम जप">नाम जप</option>
+          <option value="वीणा">वीणा</option>
+          <option value="सारामृत पारायण">सारामृत पारायण</option>
+        </select>
+        <div class="error-msg" id="err-activity"></div>
+      </div>
+
+      <div class="field">
+        <label>दिवस *</label>
+        <select id="f-day">
+          <option value="">-- दिवस निवडा --</option>
+        </select>
+        <div class="error-msg" id="err-day"></div>
+      </div>
+
+      <div class="field">
+        <label>वेळ (2 तासांचा स्लॉट) *</label>
+        <select id="f-time">
+          <option value="">-- वेळ निवडा --</option>
+          <option value="रात्री 12:00 ते 2:00">रात्री 12:00 ते 2:00</option>
+          <option value="रात्री 2:00 ते 4:00">रात्री 2:00 ते 4:00</option>
+          <option value="पहाटे 4:00 ते 6:00">पहाटे 4:00 ते 6:00</option>
+          <option value="सकाळी 6:00 ते 8:00">सकाळी 6:00 ते 8:00</option>
+          <option value="सकाळी 8:00 ते 10:00">सकाळी 8:00 ते 10:00</option>
+          <option value="सकाळी 10:00 ते 12:00">सकाळी 10:00 ते 12:00</option>
+          <option value="दुपारी 12:00 ते 2:00">दुपारी 12:00 ते 2:00</option>
+          <option value="दुपारी 2:00 ते 4:00">दुपारी 2:00 ते 4:00</option>
+          <option value="दुपारी 4:00 ते 6:00">दुपारी 4:00 ते 6:00</option>
+          <option value="संध्याकाळी 6:00 ते 8:00">संध्याकाळी 6:00 ते 8:00</option>
+          <option value="रात्री 8:00 ते 10:00">रात्री 8:00 ते 10:00</option>
+          <option value="रात्री 10:00 ते 12:00">रात्री 10:00 ते 12:00</option>
+        </select>
+        <div class="error-msg" id="err-time"></div>
+      </div>
+
+      <div class="error-msg" id="err-dup" style="margin-bottom:8px;font-size:13px;"></div>
+
+      <button class="btn btn-primary" id="btn-submit" onclick="submitForm()">✅ नोंदणी करा</button>
+    </div>
+  </div>
+
+  <!-- SUCCESS VIEW -->
+  <div id="view-success" style="display:none;">
+    <div class="card" style="margin-top:1rem;">
+      <div class="success-wrap">
+        <div class="success-icon">🙏</div>
+        <h2>नोंदणी यशस्वी झाली!</h2>
+        <p style="font-size:14px;color:var(--muted);margin-top:6px;" id="success-thanks"></p>
+        <div class="info-box" id="success-details"></div>
+        <p style="font-size:12px;color:var(--muted);">श्री स्वामी मंदिर आपले मन:पूर्वक स्वागत करते 🕉</p>
+        <hr class="divider"/>
+        <button class="btn btn-secondary" onclick="resetForm()">🔄 अजून एक नोंदणी करा</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOADING VIEW -->
+  <div id="view-loading" style="display:none;">
+    <div class="card" style="margin-top:1rem;text-align:center;padding:2.5rem 1rem;">
+      <div class="spinner"></div>
+      <p style="margin-top:1rem;color:var(--muted);font-size:14px;">नोंदणी save होत आहे...</p>
+    </div>
+  </div>
+
+  <!-- ADMIN VIEW -->
+  <div id="view-admin" style="display:none;">
+    <div id="admin-login" style="margin-top:1rem;">
+      <div class="card" style="max-width:320px;margin:0 auto;">
+        <div class="card-title">🔐 अ‍ॅडमिन लॉगिन</div>
+        <div class="field" style="margin-top:1rem;">
+          <label>पासवर्ड</label>
+          <input type="password" id="admin-pass" placeholder="पासवर्ड टाका"
+            onkeydown="if(event.key==='Enter')doLogin()"/>
+          <div class="error-msg" id="err-pass"></div>
+        </div>
+        <button class="btn btn-primary" onclick="doLogin()">लॉगिन करा</button>
+      </div>
+    </div>
+
+    <div id="admin-dash" style="display:none;margin-top:1rem;">
+      <div class="card">
+        <div class="top-header-actions">
+          <span style="font-size:15px;font-weight:600;color:var(--deep);">📋 नोंदणी यादी</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="refresh-btn" onclick="loadAdminData()" id="btn-refresh">🔄 Refresh</button>
+            <button class="logout-btn" onclick="doLogout()">लॉगआउट</button>
+          </div>
+        </div>
+        <div id="admin-loading" style="text-align:center;padding:1.5rem;display:none;">
+          <div class="spinner"></div>
+          <p style="margin-top:8px;font-size:13px;color:var(--muted);">data लोड होत आहे...</p>
+        </div>
+        <div id="admin-content">
+          <div class="stat-grid" id="stat-grid"></div>
+          <hr class="divider"/>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:500;">कार्यक्रमानुसार फिल्टर:</div>
+          <div class="filter-row" id="filter-activity"></div>
+          <div style="font-size:13px;color:var(--muted);margin-bottom:8px;margin-top:10px;font-weight:500;">दिवसानुसार फिल्टर:</div>
+          <div class="filter-row" id="filter-day"></div>
+          <hr class="divider"/>
+          <div id="reg-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GUIDE VIEW -->
+  <div id="view-guide" style="display:none;margin-top:1rem;">
+    <div class="card">
+      <div class="card-title">📲 QR Code कसा बनवायचा?</div>
+      <ol class="step-list">
+        <li>हे app Netlify वर deploy झाल्यावर link मिळेल</li>
+        <li><strong>qr-code-generator.com</strong> वर जा</li>
+        <li>Netlify link टाका → QR Code download करा (PNG)</li>
+        <li>WhatsApp group वर share करा किंवा print करून मंदिरात लावा</li>
+        <li>लोक QR scan करतात → form भरतात → Google Sheet मध्ये auto save!</li>
+      </ol>
+    </div>
+    <div class="card">
+      <div class="card-title">🌐 Netlify Deploy कसे करायचे?</div>
+      <ol class="step-list">
+        <li><strong>netlify.com</strong> वर जा → Sign up (Google ने)</li>
+        <li>"Add new site" → "Deploy manually" click करा</li>
+        <li>हा <strong>swami-temple</strong> folder drag & drop करा</li>
+        <li>30 सेकंदात app live!</li>
+        <li>Site name बदला: <strong>swami-temple-parayan.netlify.app</strong></li>
+      </ol>
+    </div>
+    <div class="card info-warning">
+      <div style="font-size:14px;font-weight:600;margin-bottom:8px;">✅ Google Sheet बद्दल</div>
+      <p style="font-size:13px;color:var(--muted);line-height:1.7;">
+        सर्व नोंदणी आता थेट <strong>Google Sheet</strong> मध्ये save होतात.
+        Admin panel मध्ये Refresh केल्यावर सर्वांचा data दिसतो.
+        Sheet: <strong>Guru Charitra Parayan</strong>
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
