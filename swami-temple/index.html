@@ -14,7 +14,7 @@
 <div class="top-banner">
   <div class="banner-deco left">🕉</div>
   <div class="banner-deco right">🪔</div>
-  <h1>श्री स्वामी मंदिर</h1>
+  <h1>श्री स्वामी समर्थ सेवा केंद्र - नांदुरा</h1>
   <div class="subtitle">गुरुचरित्र पारायण — स्वयंसेवक नोंदणी</div>
   <div class="dates">📅 09 एप्रिल ते 15 एप्रिल 2026</div>
 </div>
@@ -22,6 +22,7 @@
 <div class="tab-bar">
   <div class="tab active" id="tab-form" onclick="showTab('form')">📝 नोंदणी</div>
   <div class="tab" id="tab-admin" onclick="showTab('admin')">🔐 अ‍ॅडमिन</div>
+  <div class="tab" id="tab-avail" onclick="showTab('avail')">📅 उपलब्धता</div>
   <div class="tab" id="tab-guide" onclick="showTab('guide')">📲 मार्गदर्शन</div>
 </div>
 
@@ -66,19 +67,18 @@
       <div class="field">
         <label>वेळ (2 तासांचा स्लॉट) *</label>
         <select id="f-time">
-          <option value="">-- वेळ निवडा --</option>
-          <option value="रात्री 12:00 ते 2:00">रात्री 12:00 ते 2:00</option>
-          <option value="रात्री 2:00 ते 4:00">रात्री 2:00 ते 4:00</option>
-          <option value="पहाटे 4:00 ते 6:00">पहाटे 4:00 ते 6:00</option>
-          <option value="सकाळी 6:00 ते 8:00">सकाळी 6:00 ते 8:00</option>
-          <option value="सकाळी 8:00 ते 10:00">सकाळी 8:00 ते 10:00</option>
-          <option value="सकाळी 10:00 ते 12:00">सकाळी 10:00 ते 12:00</option>
-          <option value="दुपारी 12:00 ते 2:00">दुपारी 12:00 ते 2:00</option>
-          <option value="दुपारी 2:00 ते 4:00">दुपारी 2:00 ते 4:00</option>
-          <option value="दुपारी 4:00 ते 6:00">दुपारी 4:00 ते 6:00</option>
-          <option value="संध्याकाळी 6:00 ते 8:00">संध्याकाळी 6:00 ते 8:00</option>
-          <option value="रात्री 8:00 ते 10:00">रात्री 8:00 ते 10:00</option>
-          <option value="रात्री 10:00 ते 12:00">रात्री 10:00 ते 12:00</option>
+          <option value="रात्री 11:00 ते 1:00">रात्री 11:00 ते 1:00</option>
+          <option value="रात्री 1:00 ते 3:00">रात्री 1:00 ते 3:00</option>
+          <option value="पहाटे 3:00 ते 5:00">पहाटे 3:00 ते 5:00</option>
+          <option value="सकाळी 5:00 ते 7:00">सकाळी 5:00 ते 7:00</option>
+          <option value="सकाळी 7:00 ते 9:00">सकाळी 7:00 ते 9:00</option>
+          <option value="सकाळी 9:00 ते 11:00">सकाळी 9:00 ते 11:00</option>
+          <option value="दुपारी 11:00 ते 1:00">दुपारी 11:00 ते 1:00</option>
+          <option value="दुपारी 1:00 ते 3:00">दुपारी 1:00 ते 3:00</option>
+          <option value="दुपारी 3:00 ते 5:00">दुपारी 3:00 ते 5:00</option>
+          <option value="संध्याकाळी 5:00 ते 7:00">संध्याकाळी 5:00 ते 7:00</option>
+          <option value="रात्री 7:00 ते 9:00">रात्री 7:00 ते 9:00</option>
+          <option value="रात्री 9:00 ते 11:00">रात्री 9:00 ते 11:00</option>
         </select>
         <div class="error-msg" id="err-time"></div>
       </div>
@@ -154,7 +154,7 @@
     </div>
   </div>
 
-  <!-- GUIDE VIEW -->
+  <!-- GUIDE VIEW
   <div id="view-guide" style="display:none;margin-top:1rem;">
     <div class="card">
       <div class="card-title">📲 QR Code कसा बनवायचा?</div>
@@ -184,7 +184,57 @@
         Sheet: <strong>Guru Charitra Parayan</strong>
       </p>
     </div>
+  </div> -->
+  <!-- AVAILABILITY VIEW -->
+<div id="view-avail" style="display:none;margin-top:1rem;">
+  <div class="card">
+    <div class="card-title">📅 स्लॉट उपलब्धता</div>
+    <div id="avail-loading" style="text-align:center;padding:1.5rem;">
+      <div class="spinner"></div>
+      <p style="margin-top:8px;font-size:13px;color:var(--muted);">लोड होत आहे...</p>
+    </div>
+    <div id="avail-content" style="display:none;">
+      <div class="filter-row" id="avail-filter-act"></div>
+      <div id="avail-grid"></div>
+    </div>
   </div>
+</div>
+
+  <!-- GUIDE VIEW -->
+<div id="view-guide" style="display:none;margin-top:1rem;">
+  <div class="card">
+    <div class="card-title">📲 QR Code कसा scan करायचा?</div>
+    <ol class="step-list">
+      <li>तुमचा <strong>मोबाईल कॅमेरा</strong> उघडा</li>
+      <li>QR Code वर कॅमेरा <strong>धरा</strong> — 2-3 सेकंद स्थिर ठेवा</li>
+      <li>स्क्रीनवर <strong>link दिसेल</strong> — त्यावर click करा</li>
+      <li>नोंदणी फॉर्म उघडेल — <strong>माहिती भरा</strong></li>
+      <li><strong>"नोंदणी करा"</strong> button दाबा — झाले! ✅</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 नोंदणी फॉर्म मध्ये काय भरायचे?</div>
+    <ol class="step-list">
+      <li><strong>पूर्ण नाव</strong> टाका</li>
+      <li><strong>10 अंकी मोबाईल नंबर</strong> टाका</li>
+      <li><strong>कार्यक्रमाचा प्रकार</strong> निवडा — नाम जप / वीणा / सारामृत पारायण</li>
+      <li><strong>दिवस</strong> निवडा — दिवस 1 ते 7</li>
+      <li><strong>वेळ</strong> निवडा — तुम्हाला हवा तो 2 तासांचा स्लॉट</li>
+      <li><strong>"नोंदणी करा"</strong> button दाबा</li>
+    </ol>
+  </div>
+
+  <div class="card info-warning">
+    <div style="font-size:14px;font-weight:600;margin-bottom:8px;">⚠️ महत्त्वाचे</div>
+    <p style="font-size:13px;color:var(--muted);line-height:1.8;">
+      • एकाच वेळेसाठी <strong>एकच व्यक्ती</strong> नोंदणी करू शकते<br/>
+      • स्लॉट भरला असेल तर <strong>दुसरी वेळ निवडा</strong><br/>
+      • नोंदणी झाल्यावर <strong>confirmation screen</strong> दिसेल<br/>
+      • कोणतीही अडचण असल्यास <strong>मंदिर व्यवस्थापकांशी संपर्क करा</strong>
+    </p>
+  </div>
+</div>
 
 </div>
 

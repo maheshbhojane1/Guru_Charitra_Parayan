@@ -1,26 +1,25 @@
 // ─── CONFIG ───────────────────────────────────────────────────
-// const SCRIPT_URL =
-//   "https://script.google.com/macros/s/AKfycbzZ3d7CkAEE7MzeecKH6qmHFJxVysKOQj_tQl-3vQdQlMiw3AKnczKTz502B_bB4mEnZQ/exec";
+
 const SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbxAJFfsuivUb-cw2u5aX_0olY0LSdPqsyydiihiYtDIWiWJO2dHvvgJ8zck6e46FM2yUQ/exec";
+  "https://script.google.com/macros/s/AKfycbyB3kYn1haE5w5mphB7_R1sZy0vx3JweejC0Ua8wKXDrnu8uJrRr6aT5l-9nPKFkPklhw/exec";
 
 const ADMIN_PASS = "Swami";
 
 const ACTIVITIES = ["नाम जप", "वीणा", "सारामृत पारायण"];
 
 const TIME_SLOTS = [
-  "रात्री 12:00 ते 2:00",
-  "रात्री 2:00 ते 4:00",
-  "पहाटे 4:00 ते 6:00",
-  "सकाळी 6:00 ते 8:00",
-  "सकाळी 8:00 ते 10:00",
-  "सकाळी 10:00 ते 12:00",
-  "दुपारी 12:00 ते 2:00",
-  "दुपारी 2:00 ते 4:00",
-  "दुपारी 4:00 ते 6:00",
-  "संध्याकाळी 6:00 ते 8:00",
-  "रात्री 8:00 ते 10:00",
-  "रात्री 10:00 ते 12:00",
+  "रात्री 11:00 ते 1:00",
+  "रात्री 1:00 ते 3:00",
+  "पहाटे 3:00 ते 5:00",
+  "सकाळी 5:00 ते 7:00",
+  "सकाळी 7:00 ते 9:00",
+  "सकाळी 9:00 ते 11:00",
+  "दुपारी 11:00 ते 1:00",
+  "दुपारी 1:00 ते 3:00",
+  "दुपारी 3:00 ते 5:00",
+  "संध्याकाळी 5:00 ते 7:00",
+  "रात्री 7:00 ते 9:00",
+  "रात्री 9:00 ते 11:00",
 ];
 
 const START_DATE = new Date("2026-04-09");
@@ -50,17 +49,30 @@ function buildDayOptions() {
 }
 
 // ─── TAB NAVIGATION ───────────────────────────────────────────
+// function showTab(t) {
+//   ["form", "admin", "guide"].forEach((v) => {
+//     document.getElementById("view-" + v).style.display = v === t ? "block" : "none";
+//     document.getElementById("tab-" + v).classList.toggle("active", v === t);
+//   });
+//   // hide success/loading if switching away from form tab
+//   if (t !== "form") {
+//     document.getElementById("view-success").style.display  = "none";
+//     document.getElementById("view-loading").style.display  = "none";
+//     document.getElementById("view-form").style.display     = t === "form" ? "block" : "none";
+//   }
+// }
+
 function showTab(t) {
-  ["form", "admin", "guide"].forEach((v) => {
+  ["form", "admin", "guide", "avail"].forEach((v) => {
     document.getElementById("view-" + v).style.display = v === t ? "block" : "none";
     document.getElementById("tab-" + v).classList.toggle("active", v === t);
   });
-  // hide success/loading if switching away from form tab
   if (t !== "form") {
-    document.getElementById("view-success").style.display  = "none";
-    document.getElementById("view-loading").style.display  = "none";
-    document.getElementById("view-form").style.display     = t === "form" ? "block" : "none";
+    document.getElementById("view-success").style.display = "none";
+    document.getElementById("view-loading").style.display = "none";
+    document.getElementById("view-form").style.display    = "none";
   }
+  if (t === "avail") loadAvailability();
 }
 
 // ─── FORM SUBMIT ──────────────────────────────────────────────
@@ -68,6 +80,48 @@ function clearErrors() {
   ["err-name","err-mobile","err-activity","err-day","err-time","err-dup"]
     .forEach((id) => { document.getElementById(id).textContent = ""; });
 }
+
+// async function submitForm() {
+//   clearErrors();
+
+//   const name     = document.getElementById("f-name").value.trim();
+//   const mobile   = document.getElementById("f-mobile").value.trim();
+//   const activity = document.getElementById("f-activity").value;
+//   const day      = document.getElementById("f-day").value;
+//   const time     = document.getElementById("f-time").value;
+
+//   let valid = true;
+//   if (!name)                          { document.getElementById("err-name").textContent     = "नाव आवश्यक आहे"; valid = false; }
+//   if (!/^\d{10}$/.test(mobile))       { document.getElementById("err-mobile").textContent   = "10 अंकी नंबर टाका"; valid = false; }
+//   if (!activity)                      { document.getElementById("err-activity").textContent = "कार्यक्रम निवडा"; valid = false; }
+//   if (!day)                           { document.getElementById("err-day").textContent      = "दिवस निवडा"; valid = false; }
+//   if (!time)                          { document.getElementById("err-time").textContent     = "वेळ निवडा"; valid = false; }
+//   if (!valid) return;
+
+//   // show loading
+//   document.getElementById("view-form").style.display    = "none";
+//   document.getElementById("view-loading").style.display = "block";
+
+//   const payload = { name, mobile, activity, day: parseInt(day), time };
+
+//   try {
+//     await fetch(SCRIPT_URL, {
+//       method : "POST",
+//       mode   : "no-cors",        // Apps Script requires no-cors
+//       headers: { "Content-Type": "application/json" },
+//       body   : JSON.stringify(payload),
+//     });
+
+//     // no-cors means we can't read the response — assume success
+//     document.getElementById("view-loading").style.display  = "none";
+//     showSuccess(payload);
+//   } catch (err) {
+//     document.getElementById("view-loading").style.display = "none";
+//     document.getElementById("view-form").style.display    = "block";
+//     document.getElementById("err-dup").textContent =
+//       "❌ नोंदणी save झाली नाही. Internet तपासा आणि पुन्हा प्रयत्न करा.";
+//   }
+// }
 
 async function submitForm() {
   clearErrors();
@@ -79,11 +133,11 @@ async function submitForm() {
   const time     = document.getElementById("f-time").value;
 
   let valid = true;
-  if (!name)                          { document.getElementById("err-name").textContent     = "नाव आवश्यक आहे"; valid = false; }
-  if (!/^\d{10}$/.test(mobile))       { document.getElementById("err-mobile").textContent   = "10 अंकी नंबर टाका"; valid = false; }
-  if (!activity)                      { document.getElementById("err-activity").textContent = "कार्यक्रम निवडा"; valid = false; }
-  if (!day)                           { document.getElementById("err-day").textContent      = "दिवस निवडा"; valid = false; }
-  if (!time)                          { document.getElementById("err-time").textContent     = "वेळ निवडा"; valid = false; }
+  if (!name)                    { document.getElementById("err-name").textContent     = "नाव आवश्यक आहे"; valid = false; }
+  if (!/^\d{10}$/.test(mobile)) { document.getElementById("err-mobile").textContent   = "10 अंकी नंबर टाका"; valid = false; }
+  if (!activity)                { document.getElementById("err-activity").textContent = "कार्यक्रम निवडा"; valid = false; }
+  if (!day)                     { document.getElementById("err-day").textContent      = "दिवस निवडा"; valid = false; }
+  if (!time)                    { document.getElementById("err-time").textContent     = "वेळ निवडा"; valid = false; }
   if (!valid) return;
 
   // show loading
@@ -93,16 +147,79 @@ async function submitForm() {
   const payload = { name, mobile, activity, day: parseInt(day), time };
 
   try {
+    // ── Step 1: Sheet मधून existing data fetch करा ──────────
+    let existingRegs = [];
+    try {
+      const checkRes = await fetch(SCRIPT_URL + "?action=get");
+      const rows     = await checkRes.json();
+      existingRegs   = rows.slice(1).map((r) => ({
+        mobile  : String(r[2] || "").trim(),
+        activity: String(r[3] || "").trim(),
+        day     : parseInt((r[4] || "").replace(/[^0-9]/g, "")) || 0,
+        time    : String(r[5] || "").trim(),
+      }));
+    } catch (_) {
+      // fetch fails — skip duplicate check, allow submission
+    }
+
+    // ── Step 2: Check 1 — तुम्ही आधीच नोंदणी केली का? ──────
+    const samePerson = existingRegs.find(
+      (r) =>
+        r.mobile   === mobile &&
+        r.activity === activity &&
+        r.day      === parseInt(day) &&
+        r.time     === time
+    );
+    if (samePerson) {
+      document.getElementById("view-loading").style.display = "none";
+      document.getElementById("view-form").style.display    = "block";
+      document.getElementById("err-dup").textContent =
+        `⚠️ तुम्ही आधीच "${activity}" साठी दिवस ${day}, ${time} मध्ये नोंदणी केली आहे.`;
+      return;
+    }
+
+    // ── Step 3: Check 2 — हा स्लॉट दुसऱ्याने भरला का? ──────
+    // const slotTaken = existingRegs.find(
+    //   (r) =>
+    //     r.activity === activity &&
+    //     r.day      === parseInt(day) &&
+    //     r.time     === time
+    // );
+    // if (slotTaken) {
+    //   document.getElementById("view-loading").style.display = "none";
+    //   document.getElementById("view-form").style.display    = "block";
+    //   document.getElementById("err-dup").textContent =
+    //     `⚠️ "${activity}" साठी दिवस ${day}, ${time} हा स्लॉट आधीच भरला आहे. कृपया दुसरी वेळ निवडा.`;
+    //   return;
+    // }
+
+
+    // ── Step 3: Check 2 — हा slot 2 पेक्षा जास्त भरला का? ──────
+    const slotCount = existingRegs.filter(
+      (r) =>
+        r.activity === activity &&
+        r.day      === parseInt(day) &&
+        r.time     === time
+    ).length;
+    if (slotCount >= 2) {
+      document.getElementById("view-loading").style.display = "none";
+      document.getElementById("view-form").style.display    = "block";
+      document.getElementById("err-dup").textContent =
+        `⚠️ "${activity}" साठी दिवस ${day}, ${time} हा स्लॉट पूर्ण भरला आहे (2/2). कृपया दुसरी वेळ निवडा.`;
+      return;
+    }
+
+    // ── Step 4: नोंदणी save करा ─────────────────────────────
     await fetch(SCRIPT_URL, {
       method : "POST",
-      mode   : "no-cors",        // Apps Script requires no-cors
+      mode   : "no-cors",
       headers: { "Content-Type": "application/json" },
       body   : JSON.stringify(payload),
     });
 
-    // no-cors means we can't read the response — assume success
-    document.getElementById("view-loading").style.display  = "none";
+    document.getElementById("view-loading").style.display = "none";
     showSuccess(payload);
+
   } catch (err) {
     document.getElementById("view-loading").style.display = "none";
     document.getElementById("view-form").style.display    = "block";
@@ -110,7 +227,6 @@ async function submitForm() {
       "❌ नोंदणी save झाली नाही. Internet तपासा आणि पुन्हा प्रयत्न करा.";
   }
 }
-
 function showSuccess(r) {
   document.getElementById("success-thanks").textContent = "धन्यवाद, " + r.name + " !";
   document.getElementById("success-details").innerHTML = `
@@ -268,4 +384,96 @@ function setFilter(type, val) {
   if (type === "act") fAct = val;
   else fDay = val === "all" ? "all" : parseInt(val);
   renderDash();
+}
+
+// ─── AVAILABILITY ─────────────────────────────────────────────
+let availData  = [];
+let availFAct  = ACTIVITIES[0];
+
+async function loadAvailability() {
+  document.getElementById("avail-loading").style.display = "block";
+  document.getElementById("avail-content").style.display = "none";
+
+  try {
+    const res  = await fetch(SCRIPT_URL + "?action=get");
+    const rows = await res.json();
+    availData  = rows.slice(1).map((r) => ({
+      activity: String(r[3] || "").trim(),
+      day     : parseInt((r[4] || "").replace(/[^0-9]/g, "")) || 0,
+      time    : String(r[5] || "").trim(),
+    }));
+  } catch (_) {
+    availData = [];
+  }
+
+  renderAvailability();
+}
+
+function renderAvailability() {
+  document.getElementById("avail-loading").style.display = "none";
+  document.getElementById("avail-content").style.display = "block";
+
+  // Activity filter chips
+  document.getElementById("avail-filter-act").innerHTML =
+    ACTIVITIES.map((a) =>
+      `<button class="chip ${availFAct === a ? "active" : ""}"
+        onclick="setAvailFilter('${a}')">${a}</button>`
+    ).join("");
+
+  const days = getDayLabels();
+  let html   = "";
+
+  days.forEach((dayLabel, i) => {
+    const dayNum = i + 1;
+    html += `<div style="margin-bottom:1.2rem;">
+      <div class="section-header">
+        <span>${dayLabel}</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">`;
+
+    TIME_SLOTS.forEach((slot) => {
+      // const taken = availData.some(
+      //   (r) => r.activity === availFAct && r.day === dayNum && r.time === slot
+      // );
+      const takenCount = availData.filter(
+        (r) => r.activity === availFAct && r.day === dayNum && r.time === slot
+      ).length;
+      const taken = takenCount >= 2;
+      html += `
+        <div style="
+          border-radius:9px;
+          border:1px solid ${taken ? "#F09595" : "#9FE1CB"};
+          background:${taken ? "#FCEBEB" : "#E1F5EE"};
+          padding:8px 10px;
+          display:flex;align-items:center;gap:6px;">
+          <span style="font-size:14px;">${taken ? "❌" : "✅"}</span>
+          <div>
+            // <div style="font-size:12px;font-weight:500;color:${taken ? "#A32D2D" : "#0F6E56"};">
+            //   ${taken ? "भरला आहे" : "उपलब्ध"}
+            // </div>
+            <div style="font-size:12px;font-weight:500;color:${taken ? "#A32D2D" : "#0F6E56"};">
+              ${taken ? "भरला आहे (2/2)" : takenCount === 1 ? "1 जागा शिल्लक" : "उपलब्ध (2 जागा)"}
+            </div>
+            <div style="font-size:11px;color:var(--muted);">${slot}</div>
+          </div>
+        </div>`;
+    });
+
+    html += `</div></div>`;
+  });
+
+  document.getElementById("avail-grid").innerHTML = html;
+}
+
+function getDayLabels() {
+  return Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(START_DATE);
+    d.setDate(d.getDate() + i);
+    return `दिवस ${i + 1} — ${MR_DAYS[d.getDay()]}, ${d.getDate()} ${MR_MONTHS[d.getMonth()]}`;
+  });
+}
+
+function setAvailFilter(act) {
+  availFAct = act;
+  renderAvailability();
 }

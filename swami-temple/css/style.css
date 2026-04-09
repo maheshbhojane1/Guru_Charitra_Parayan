@@ -247,3 +247,12 @@ body {
   margin: 0 auto;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+
+.avail-slot {
+  border-radius: 9px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
